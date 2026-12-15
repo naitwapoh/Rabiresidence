@@ -1,0 +1,123 @@
+<!doctype html><meta charset="utf-8" /><meta
+  name="viewport"
+  content="width=device-width,initial-scale=1"
+/><title>Rabi Residence | Calendar</title>
+<style>
+  body {
+    max-width: 640px;
+    margin: 6vh auto;
+    padding: 20px;
+    background: #faf8f3;
+    color: #204738;
+    font: 16px/1.5 Arial;
+  }
+  h1 {
+    font: 42px Georgia;
+  }
+  input,
+  select,
+  button {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #aca;
+    border-radius: 6px;
+    font: inherit;
+    margin: 5px 0 14px;
+  }
+  button {
+    background: #204738;
+    color: white;
+    cursor: pointer;
+  }
+  table {
+    width: 100%;
+    text-align: left;
+    font-size: 14px;
+  }
+  td {
+    padding: 6px 0;
+    border-bottom: 1px solid #ddd;
+  }
+  a {
+    color: inherit;
+  }
+</style>
+<a href="/">← Rabi Residence</a>
+<h1>Stay calendar</h1>
+<form id="editor">
+  <label
+    >Stay<select id="unit">
+      <option>Double Room</option>
+      <option>Family Unit</option>
+      <option>Full Compound · all stays</option>
+    </select></label
+  >
+  <label>First night<input type="date" required id="arrival" /></label
+  ><label
+    >Check-out (excluded)<input type="date" required id="departure"
+  /></label>
+  <label
+    >Status<select id="mode">
+      <option value="blocked">Blocked</option>
+      <option value="open">Available</option>
+      <option value="unknown">Unpublished</option>
+    </select></label
+  >
+  <p>
+    Full Compound overwrites all three statuses. Editing a smaller stay removes
+    compound availability until you reopen it. Mark Double Room available only
+    if the same room is free throughout the stay.
+  </p>
+  <label
+    >Admin password<input
+      type="password"
+      required
+      id="secret"
+      autocomplete="current-password" /></label
+  ><button>Save dates</button>
+</form>
+<p role="status" id="notice"></p>
+<table>
+  <thead>
+    <tr>
+      <th>Night</th>
+      <th>Double</th>
+      <th>Family</th>
+      <th>Compound</th>
+    </tr>
+  </thead>
+  <tbody id="rows"></tbody>
+</table>
+<script>
+  async function loadCalendar(options) {
+    try {
+      const r = await fetch("/api/calendar", options),
+        data = await r.json();
+      if (!r.ok) throw Error(data);
+      notice.textContent = options ? "Dates saved." : "Published calendar";
+      rows.replaceChildren();
+      for (const d of Object.keys(data).sort()) {
+        const tr = rows.insertRow();
+        for (const value of [d, ...data[d]])
+          tr.insertCell().textContent = value;
+      }
+    } catch (e) {
+      notice.textContent = e.message;
+    }
+  }
+  editor.onsubmit = (e) => {
+    e.preventDefault();
+    loadCalendar({
+      method: "POST",
+      headers: { Authorization: "Bearer " + secret.value },
+      body: JSON.stringify({
+        unit: unit.selectedIndex,
+        start: arrival.value,
+        end: departure.value,
+        state: mode.value,
+      }),
+    });
+  };
+  loadCalendar();
+</script>

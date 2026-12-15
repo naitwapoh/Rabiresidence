@@ -501,19 +501,157 @@
           flex-direction: column;
         }
       }
+
+      .signature {
+        width: clamp(156px, 18vw, 300px);
+        aspect-ratio: 6;
+        overflow: hidden;
+        display: block;
+        position: relative;
+      }
+      .signature img {
+        position: absolute;
+        width: 120%;
+        left: -10%;
+        top: 50%;
+        transform: translateY(-49.3%);
+        filter: url(#ink);
+      }
+      header {
+        padding: 0 5%;
+      }
+      footer {
+        background: linear-gradient(115deg, #302539, #1d1926);
+        display: grid;
+        grid-template-columns: 1.6fr 1fr 1fr;
+        padding: 72px 7% 26px;
+        align-items: start;
+      }
+      footer .signature {
+        width: min(285px, 100%);
+        margin-bottom: 22px;
+      }
+      footer h4 {
+        font: 24px Georgia;
+        margin: 0 0 20px;
+        color: #f1d5ad;
+      }
+      footer a,
+      footer button {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 15px;
+        margin: 14px 0;
+        text-align: left;
+      }
+      footer svg {
+        color: #e4bd90;
+        flex: none;
+      }
+      footer .row {
+        grid-column: 1/-1;
+        border-top: 1px solid #ffffff36;
+        padding-top: 14px;
+        font-size: 13px;
+        color: #ddd;
+      }
+      .hero:before {
+        background:
+          linear-gradient(90deg, #08121ac2, transparent 92%),
+          linear-gradient(#0c13227d, transparent 55%, #09142299);
+      }
+      @keyframes enter {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .intro > *,
+        dialog[open],
+        .reveal {
+          animation: enter 0.8s both;
+        }
+        .intro h1 {
+          animation-delay: 0.15s;
+        }
+        .intro p {
+          animation-delay: 0.3s;
+        }
+        .gallery button {
+          overflow: hidden;
+          border-radius: 8px;
+        }
+        .gallery img,
+        .btn,
+        footer a {
+          transition: transform 0.45s;
+        }
+        .gallery img:hover {
+          transform: scale(1.05);
+        }
+        .btn:hover,
+        footer a:hover {
+          transform: translateY(-3px);
+        }
+      }
+      @media (max-width: 950px) {
+        footer {
+          grid-template-columns: 1fr 1fr;
+        }
+        footer > div:first-child {
+          grid-column: 1/-1;
+        }
+      }
+      @media (max-width: 760px) {
+        header {
+          padding: 0 3%;
+        }
+        .signature {
+          width: 41vw;
+        }
+        .actions {
+          gap: 4px;
+        }
+        .outline {
+          padding: 8px;
+          font-size: 12px;
+        }
+        footer {
+          display: flex;
+          padding-top: 42px;
+          gap: 14px;
+        }
+        footer .row {
+          width: 100%;
+        }
+        .bar .btn {
+          font-size: 13px;
+          padding: 7px;
+        }
+        .bar .btn svg {
+          display: none;
+        }
+      }
     </style>
   </head>
   <body>
+    <svg width="0" height="0" style="position: absolute; width: 0; height: 0">
+      <filter id="ink" color-interpolation-filters="sRGB">
+        <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 2 0 0 -.38" />
+      </filter>
+    </svg>
     <section class="hero" id="home">
       <img class="photo" id="cover" src="4.jpg" alt="Rabi Residence at dusk" />
       <header>
-        <a class="brand" href="#home"
-          ><svg viewBox="0 0 80 34">
-            <path
-              d="M1 30 24 10 31 15 43 2 77 30M15 29 43 2 37 17 45 13 55 24M23 29 33 22 30 29M55 14 62 11 79 27"
-            /></svg
-          >RABI<small>RESIDENCE</small></a
-        >
+        <a class="signature" href="#home" aria-label="Rabi Residence"
+          ><img src="signature.jpg" alt="Rabi Residence"
+        /></a>
         <nav>
           <a href="#home">Home</a><a href="#stays">Our Stays</a
           ><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
@@ -547,7 +685,8 @@
         <p>Private villas for families, groups & retreats.</p>
       </div>
       <div class="slider">
-        <span id="count">01 &nbsp; / &nbsp; 06</span
+        <button id="playback"></button
+        ><span id="count">01 &nbsp; / &nbsp; 06</span
         ><button
           aria-label="Previous photo"
           onclick="slide(-1)"
@@ -573,20 +712,32 @@
     </section>
     <footer id="contact">
       <div>
-        <h3>Rabi Residence</h3>
+        <a class="signature" href="#home" aria-label="Rabi Residence"
+          ><img src="signature.jpg" alt="Rabi Residence"
+        /></a>
         <a
           href="https://maps.google.com/?q=Rabi+Residence+Olosiva+Sakina+Arusha+Tanzania"
-          >Olosiva, Sakina, Arusha, Tanzania ↗</a
+          ><i data-icon="pin"></i>Olosiva, Sakina, Arusha<br />Tanzania</a
         >
       </div>
       <div>
-        <a href="tel:+255763165567">+255 763 165 567</a
-        ><a href="https://wa.me/255763165567">WhatsApp ↗</a
-        ><a href="https://www.instagram.com/rabiresidence/">Instagram ↗</a>
+        <h4>Get in touch</h4>
+        <a href="tel:+255763165567"><i data-icon="phone"></i>+255 763 165 567</a
+        ><a href="https://www.instagram.com/rabiresidence/"
+          ><i data-icon="ig"></i>@rabiresidence</a
+        >
       </div>
       <div>
-        <button onclick="pay()">Pay for a confirmed stay ↗</button
-        ><a href="#home">Back to top ↑</a>
+        <h4>Plan your stay</h4>
+        <a href="#booking"><i data-icon="date"></i>Check availability</a
+        ><button onclick="pay()">
+          <i data-icon="card"></i>Pay for a confirmed stay
+        </button>
+      </div>
+      <div class="row">
+        © 2026 Rabi Residence<a href="#home"
+          >Back to top <i data-icon="up"></i
+        ></a>
       </div>
     </footer>
     <dialog id="box">
@@ -595,6 +746,11 @@
     </dialog>
     <script>
       const paths = {
+        pin: "M20 10Q20 15 12 22Q4 15 4 10A8 8 0 1 1 20 10M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0",
+        ig: "M8 2H16Q22 2 22 8V16Q22 22 16 22H8Q2 22 2 16V8Q2 2 8 2M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17.5 6.5h.1",
+        phone: "M3 3h5l2 5-3 3q2 4 6 6l3-3 5 2v5Q5 22 3 3Z",
+        up: "M12 21V3M5 10l7-7 7 7",
+        card: "M2 5H22V19H2ZM2 10H22M6 15H10",
         left: "M21 12H3m7-7-7 7 7 7",
         right: "M3 12h18m-7-7 7 7-7 7",
         date: "M3 6Q3 4 5 4H19Q21 4 21 6V19Q21 21 19 21H5Q3 21 3 19ZM3 10H21M8 2V6M16 2V6",
@@ -618,7 +774,56 @@
         ];
       let idx = 0,
         light = 0;
+
+      const motion = matchMedia("(prefers-reduced-motion: reduce)");
+      let running = !motion.matches,
+        timer;
+      function autoplay() {
+        clearInterval(timer);
+        playback.innerHTML = iconPlayback();
+        playback.setAttribute(
+          "aria-label",
+          running ? "Pause slideshow" : "Play slideshow",
+        );
+        if (running)
+          timer = setInterval(() => {
+            if (!document.hidden && !box.open) slide(1);
+          }, 6500);
+      }
+      function iconPlayback() {
+        return (
+          '<svg viewBox="0 0 24 24"><path d="' +
+          (running ? "M8 5V19M16 5V19" : "M6 4L19 12L6 20Z") +
+          '"/></svg>'
+        );
+      }
+      playback.onclick = () => {
+        running = !running;
+        autoplay();
+      };
+      autoplay();
+      const observer = new IntersectionObserver((entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("reveal");
+            observer.unobserve(e.target);
+          }
+        }),
+      );
+      document
+        .querySelectorAll(".wrap,footer>div")
+        .forEach((el) => observer.observe(el));
       function slide(d) {
+        autoplay();
+        if (!motion.matches) {
+          const old = cover.cloneNode();
+          old.removeAttribute("id");
+          old.alt = "";
+          cover.after(old);
+          old.animate([{ opacity: 1 }, { opacity: 0 }], {
+            duration: 1100,
+          }).onfinish = () => old.remove();
+        }
         idx = (idx + d + 6) % 6;
         cover.src = pics[idx] + ".jpg";
         cover.alt = alts[idx];
@@ -720,7 +925,7 @@
               "</div>",
           )
           .join("") +
-        '<button class="btn" onclick="review()">Check Rates ' +
+        '<button class="btn" onclick="review()">Check Availability ' +
         icon("right") +
         '</button><div id="feedback" role="status"></div>';
       const tomorrow = (s) =>
@@ -763,7 +968,7 @@
       }
       const nights = () =>
         (Date.parse(d1.value) - Date.parse(d0.value)) / 86400000;
-      function review() {
+      async function review() {
         if (
           !d0.value ||
           !d1.value ||
@@ -773,25 +978,57 @@
           feedback.textContent = "Select valid check-in and check-out dates.";
           return;
         }
-        if (preferred >= 0 && cap[preferred] >= guests.value)
-          return requestStay(preferred);
+
+        popup("<h3>Checking dates…</h3>");
+        let calendar;
+        try {
+          const r = await fetch("/api/calendar", {
+            cache: "no-store",
+            signal: AbortSignal.timeout(8000),
+          });
+          if (!r.ok) throw Error();
+          calendar = await r.json();
+        } catch {
+          if (box.open)
+            popup(
+              '<h3>Calendar unavailable</h3><p>Try again shortly. Your dates are still selected.</p><button class="btn" onclick="review()">Retry</button>',
+            );
+          return;
+        }
+        if (!box.open) return;
+        const choices = units.map((u, i) => {
+          if (cap[i] < Number(guests.value)) return "";
+          let status = "Available";
+          for (let date = d0.value; date < d1.value; date = tomorrow(date)) {
+            const s = calendar[date]?.[i];
+            if (s === "blocked") {
+              status = "Unavailable";
+              break;
+            }
+            if (s !== "open") status = "Dates unpublished";
+          }
+          return (
+            '<div class="row"><div><strong>' +
+            u +
+            "</strong><br>" +
+            status +
+            "</div>" +
+            (status === "Available"
+              ? '<button class="btn" onclick="requestStay(' +
+                i +
+                ')">' +
+                money(nights() * 2 ** i) +
+                " →</button>"
+              : "<small>" + money(nights() * 2 ** i) + "</small>") +
+            "</div>"
+          );
+        });
+        if (preferred >= 0) choices.unshift(...choices.splice(preferred, 1));
         popup(
-          "<h3>Choose your stay</h3>" +
+          "<h3>Availability</h3>" +
             summary() +
-            units
-              .map((u, i) =>
-                cap[i] < guests.value
-                  ? ""
-                  : '<button class="row" style="width:100%" onclick="requestStay(' +
-                    i +
-                    ')">' +
-                    u +
-                    "<b>" +
-                    money(nights() * 2 ** i) +
-                    " →</b></button>",
-              )
-              .join("") +
-            "<p>Totals for your stay. The host confirms availability on WhatsApp.</p>",
+            choices.join("") +
+            '<p>Prices cover your entire stay. Unpublished nights have no confirmed availability.</p><button class="link" onclick="box.close()">Change dates</button>',
         );
       }
       function summary() {
@@ -827,7 +1064,7 @@
                 summary() +
                 ". Quoted total " +
                 total +
-                ". Please confirm availability and payment details.",
+                ". Please confirm my reservation and payment details.",
             ) +
             '">Request via WhatsApp ↗</a><button class="link" onclick="preferred=-1;review()">View all suitable stays</button>',
         );
