@@ -638,7 +638,25 @@
           display: none;
         }
       }
-    </style>
+    
+.card{display:flex;flex-direction:column;background:white;border:1px solid #e6e1d7;border-radius:16px;overflow:hidden;box-shadow:0 10px 28px #19382f09}
+.card .tour{position:relative;padding:0;overflow:hidden}
+.card .tour img{display:block;border-radius:0;transition:transform .5s}
+.card .tour:hover img{transform:scale(1.04)}
+.tour span{position:absolute;bottom:14px;right:14px;background:#161e1acf;color:white;border-radius:24px;padding:7px 14px;font-size:13px}
+.details{display:flex;flex:1;flex-direction:column;padding:clamp(16px,1.7vw,32px)}
+.details h3{margin:0 0 16px}
+.details p{display:flex;gap:10px;align-items:center;font-size:15px}
+.details p svg{color:#a07d43;flex:none}
+.rate{margin-top:auto;padding:20px 0 14px;border-top:1px solid #ece7de;font-size:14px}
+.rate strong{font:25px Georgia}
+.details p:last-of-type{margin-bottom:22px}
+.reserve{justify-content:space-between;border-radius:9px;padding:16px 20px;transition:background .3s}
+.reserve:hover{background:#34283f;filter:none}
+.reserve svg{transition:transform .3s;color:#ebcf99}
+.reserve:hover svg{transform:translateX(5px)}
+@media(max-width:1050px) and (min-width:761px){.grid{grid-template-columns:repeat(2,1fr)}}
+</style>
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute; width: 0; height: 0">
@@ -846,20 +864,14 @@
             '"></button>',
         )
         .join("");
-      function showPhoto(i) {
-        light = (i + 6) % 6;
-        popup(
-          '<img src="' +
-            pics[light] +
-            '.jpg" alt="' +
-            alts[light] +
-            '"><div class="row"><button onclick="showPhoto(light-1)">←</button>' +
-            alts[light] +
-            '<button onclick="showPhoto(light+1)">→</button></div>',
-          true,
-        );
-      }
-      box.onclick = (e) => {
+      const tours=[[23,8],[17,8,9,3,1],[4,2,1,3,8,9]]
+function showPhoto(i,category=-1){
+const list=tours[category]||pics
+light=(i+list.length)%list.length
+const id=list[light],caption=alts[pics.indexOf(id)]||(id===23?'Double bedroom':'Living room')
+popup(`<img src="${id}.jpg" alt="${caption}"><div class="row"><button aria-label="Previous" onclick="showPhoto(light-1,${category})">←</button>${caption} · ${light+1}/${list.length}<button aria-label="Next" onclick="showPhoto(light+1,${category})">→</button></div>`,true)
+}
+box.onclick = (e) => {
         if (e.target === box) box.close();
       };
       const units = ["Double Room", "Family Unit", "Full Compound"],
@@ -868,25 +880,20 @@
           currency.value === "USD"
             ? "$" + (100 * n).toLocaleString("en-US")
             : (265000 * n).toLocaleString("en-US") + " TZS";
-      function render() {
-        cards.innerHTML = units
-          .map(
-            (u, i) =>
-              '<article class="card"><img loading="lazy" src="' +
-              [23, 17, 4][i] +
-              '.jpg" alt="Rabi Residence"><h3>' +
-              u +
-              "</h3><p>Sleeps " +
-              cap[i] +
-              " · " +
-              money(2 ** i) +
-              ' per night</p><button class="link" onclick="start(' +
-              i +
-              ')">Book this stay ↗</button></article>',
-          )
-          .join("");
-      }
-      currency.onchange = render;
+      paths.home='M2 11L12 3L22 11M5 9V21H19V9M10 21V14H14V21'
+paths.bed='M3 5V20M21 20V13Q21 10 18 10H11V16M3 16H21M9 11a2 2 0 1 1-4 0 2 2 0 1 1 4 0'
+const features=[['One private room','One double bed'],['Modern Farmhouse wing','2 bedrooms · 3 beds · 2½ baths'],['Exclusive use of the property','Indoor lounge & garden seating']]
+function render(){
+cards.innerHTML=units.map((u,i)=>`<article class="card">
+<button class="tour" aria-label="View ${u} photos" onclick="showPhoto(0,${i})"><img loading="lazy" src="${tours[i][0]}.jpg" alt="${u}"><span>View ${tours[i].length} photos</span></button>
+<div class="details"><h3>${u}</h3>
+<p>${icon('people')}Sleeps up to ${cap[i]}</p>
+<p>${icon('home')}${features[i][0]}</p>
+<p>${icon(i===2?'pin':'bed')}${features[i][1]}</p>
+<div class="rate"><strong>${money(2**i)}</strong> per night</div>
+<button class="btn reserve" onclick="start(${i})">Book this stay ${icon('right')}</button></div></article>`).join('')
+}
+currency.onchange = render;
       render();
       booking.innerHTML =
         ["Check-in", "Check-out", "Guests"]
